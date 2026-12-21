@@ -16,25 +16,35 @@ Squad es el coordinador, no un sexto especialista. Al inicializar Squad en un pr
 
 ## Clientes compatibles
 
-El roster no depende por sí mismo de Copilot. La CLI de Squad puede preparar un coordinador nativo y la conexión MCP para GitHub Copilot, Google Antigravity y otros clientes compatibles, como Claude Code, Kiro, OpenCode, Cursor y OpenAI Codex. Comprueba que tu versión instalada de Squad admite el cliente que quieres usar.
+El roster no depende por sí mismo de Copilot. La CLI de Squad puede preparar un coordinador nativo y la conexión MCP para VS Code con GitHub Copilot, Google Antigravity, OpenAI Codex y otros clientes compatibles, como Claude Code, Kiro, OpenCode y Cursor. Comprueba que tu versión instalada de Squad admite el cliente que quieres usar.
 
-Para un proyecto nuevo con Antigravity:
+Para un proyecto nuevo, ejecuta el comando del cliente que uses:
 
 ```bash
+# VS Code / GitHub Copilot
+squad init --client copilot
+
+# Google Antigravity
 squad init --client antigravity
+
+# OpenAI Codex
+squad init --client codex
+
+# Configurar los tres en el mismo proyecto
+squad init --client copilot,antigravity,codex
 ```
 
-Para añadirlo a un proyecto donde Squad ya está inicializado:
+Si Squad ya está inicializado, puedes añadir clientes al proyecto:
 
 ```bash
-squad client add antigravity
+squad client add copilot,antigravity,codex
 ```
 
-Después importa el roster siguiendo los pasos de abajo. La interfaz y las herramientas disponibles pueden variar entre clientes.
+Squad también documenta soporte para Claude Code, Kiro, OpenCode y Cursor. La interfaz y las herramientas disponibles pueden variar entre clientes.
 
 ## Usarlo en un proyecto
 
-1. Instala Squad siguiendo su [guía oficial](https://github.com/bradygaster/squad#quick-start) e inicialízalo dentro del proyecto con el cliente que uses. En Copilot, basta `squad init`.
+1. Instala Squad siguiendo su [guía oficial](https://github.com/bradygaster/squad#quick-start) e inicialízalo con el comando correspondiente a tu cliente, indicado arriba.
 2. Clona este repositorio en una carpeta accesible desde el proyecto:
 
    ```bash
