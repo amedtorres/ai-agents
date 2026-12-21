@@ -1,2 +1,37 @@
 # ai-agents
-Mi squad personal: roles y presets para proyectos con GitHub Copilot y Squad.
+
+Mi roster personal de especialistas para proyectos con GitHub Copilot y [Squad](https://github.com/bradygaster/squad). Está pensado para ser pequeño y reutilizable: cinco especialistas; Squad coordina y decide a quién asignar cada petición.
+
+## El equipo
+
+| Rol | Se ocupa de |
+|---|---|
+| Desarrollador | Implementación general y cambios de código. |
+| Tester | Pruebas, ejecución de validaciones y regresiones. |
+| Revisor | Revisión independiente de calidad, diseño y riesgos de regresión; no modifica el trabajo revisado. |
+| Seguridad | Revisión defensiva de permisos, validación y manejo de datos cuando aplique. |
+| Producto/Documentación | Alcance, criterios de aceptación y documentación para usuarios. |
+
+Squad es el coordinador, no un sexto especialista. Al inicializar Squad en un proyecto, conserva los agentes operativos y de soporte que la CLI genere; no los dupliques desde este roster.
+
+## Usarlo en un proyecto
+
+1. Instala Squad siguiendo su [guía oficial](https://github.com/bradygaster/squad#quick-start) e inicializa Squad dentro del proyecto con `squad init`.
+2. Clona este repositorio en una carpeta accesible desde el proyecto:
+
+   ```bash
+   git clone https://github.com/amedtorres/ai-agents.git ../ai-agents
+   ```
+
+3. En la conversación del agente Squad, pídele que lea `../ai-agents/README.md`, `../ai-agents/.squad/team.md`, `../ai-agents/.squad/routing.md` y las cinco instrucciones en `../ai-agents/.squad/agents/*/charter.md`. Pídele que proponga la incorporación de estos roles, conserve los agentes de soporte y espere tu aprobación antes de modificar la configuración.
+4. Después de probar el roster en ese proyecto, guarda un preset personal con `squad preset save mi-squad` si tu versión de la CLI ofrece ese comando. Así podrás aplicarlo a proyectos nuevos sin copiar el repositorio entero.
+
+No reemplaces todo el directorio `.squad/` del proyecto: contiene estado y decisiones propios de ese proyecto. Este repositorio guarda solo el roster y el routing de referencia.
+
+## Alcance y límites
+
+- El coordinador asigna cada petición al especialista adecuado; los cinco roles no se ejecutan todos por defecto.
+- Seguridad se activa para cambios que afecten datos, permisos, autenticación o validación, no como revisión automática de todo cambio.
+- El Revisor informa hallazgos de forma independiente y no implementa sus propias correcciones.
+- El equipo no hace deploy, publica paquetes, crea flujos de automatización ni acepta cambios por su cuenta.
+- Añade roles separados solo cuando un proyecto los necesite de forma repetida (por ejemplo, frontend, base de datos o DevOps).
