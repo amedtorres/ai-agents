@@ -1,6 +1,6 @@
 # ai-agents
 
-Mi roster personal de especialistas para proyectos con GitHub Copilot y [Squad](https://github.com/bradygaster/squad). Está pensado para ser pequeño y reutilizable: cinco especialistas; Squad coordina y decide a quién asignar cada petición.
+Mi roster personal de especialistas para proyectos con [Squad](https://github.com/bradygaster/squad). Está pensado para ser pequeño y reutilizable: cinco especialistas; Squad coordina y decide a quién asignar cada petición.
 
 ## El equipo
 
@@ -14,9 +14,27 @@ Mi roster personal de especialistas para proyectos con GitHub Copilot y [Squad](
 
 Squad es el coordinador, no un sexto especialista. Al inicializar Squad en un proyecto, conserva los agentes operativos y de soporte que la CLI genere; no los dupliques desde este roster.
 
+## Clientes compatibles
+
+El roster no depende por sí mismo de Copilot. La CLI de Squad puede preparar un coordinador nativo y la conexión MCP para GitHub Copilot, Google Antigravity y otros clientes compatibles, como Claude Code, Kiro, OpenCode, Cursor y OpenAI Codex. Comprueba que tu versión instalada de Squad admite el cliente que quieres usar.
+
+Para un proyecto nuevo con Antigravity:
+
+```bash
+squad init --client antigravity
+```
+
+Para añadirlo a un proyecto donde Squad ya está inicializado:
+
+```bash
+squad client add antigravity
+```
+
+Después importa el roster siguiendo los pasos de abajo. La interfaz y las herramientas disponibles pueden variar entre clientes.
+
 ## Usarlo en un proyecto
 
-1. Instala Squad siguiendo su [guía oficial](https://github.com/bradygaster/squad#quick-start) e inicializa Squad dentro del proyecto con `squad init`.
+1. Instala Squad siguiendo su [guía oficial](https://github.com/bradygaster/squad#quick-start) e inicialízalo dentro del proyecto con el cliente que uses. En Copilot, basta `squad init`.
 2. Clona este repositorio en una carpeta accesible desde el proyecto:
 
    ```bash
